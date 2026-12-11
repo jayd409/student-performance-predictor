@@ -106,6 +106,7 @@ def _generate_synthetic(n=500):
     df['passed'] = (df['G3'] >= 10).astype(int)
     df['avg_grade'] = df[['G1', 'G2', 'G3']].mean(axis=1).round(2)
 
+    os.makedirs('data', exist_ok=True)
     df.to_csv('data/students.csv', index=False)
     print(f"  Generated {n} realistic student records")
     return df
