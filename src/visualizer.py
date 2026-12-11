@@ -36,7 +36,10 @@ def build_dashboard(df_pred, metrics, feature_importance, test_data):
     # Chart 3: Study time vs final grade (box plot)
     fig, ax = plt.subplots(figsize=(10, 5))
     study_groups = [df_pred[df_pred['studytime'] == i]['G3'].values for i in range(1, 5)]
-    bp = ax.boxplot(study_groups, labels=['<2h', '2-5h', '5-10h', '>10h'], patch_artist=True)
+    _lbls = ['<2h', '2-5h', '5-10h', '>10h']
+    bp = ax.boxplot(study_groups, patch_artist=True)
+    ax.set_xticks(range(1, len(_lbls) + 1))
+    ax.set_xticklabels(_lbls)
     for patch in bp['boxes']:
         patch.set_facecolor('lightblue')
     ax.set_xlabel('Study Time Category')
