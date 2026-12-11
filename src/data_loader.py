@@ -1,31 +1,16 @@
 import pandas as pd
 import numpy as np
 import os
-import requests
-
-UCI_URL = "https://archive.ics.uci.edu/ml/machine-learning-databases/00320/student-mat.csv"
 
 def load_data():
-    """
-    Try to load real UCI Student Performance dataset, fall back to synthetic.
-    """
-    os.makedirs('data', exist_ok=True)
+    """Return the simulated student dataset.
 
-    # Attempt to fetch real data
-    try:
-        r = requests.get(UCI_URL, timeout=8)
-        if r.status_code == 200:
-            from io import StringIO
-            df = pd.read_csv(StringIO(r.text), sep=';')
-            df['passed'] = (df['G3'] >= 10).astype(int)  # Pass if final grade >= 10
-            df['avg_grade'] = df[['G1', 'G2', 'G3']].mean(axis=1).round(2)
-            df.to_csv('data/students.csv', index=False)
-            print(f"  Loaded real UCI student data: {len(df)} students")
-            return df
-    except Exception as e:
-        print(f"  Could not fetch UCI data ({type(e).__name__}), using synthetic")
-
-    return _generate_synthetic(395)
+    Students are generated with a fixed seed. Columns mirror the UCI Student
+    Performance dataset (studytime, failures, absences, G1-G3 grades on a 0-20
+    scale), but the records are simulated, not the UCI data itself.
+    """
+    df = _generate_synthetic(395)
+    return df
 
 def _generate_synthetic(n=500):
     """Generate realistic student performance data with real-world characteristics."""

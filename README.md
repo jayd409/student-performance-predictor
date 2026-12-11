@@ -1,31 +1,56 @@
 # Student Performance Predictor
 
-Predicts student grades using UCI dataset structure with 15+ hours study weekly correlating to GPA 3.5-4.0. Linear regression achieves 0.86 R²; enables early warning system for at-risk students based on study hours and attendance.
+Struggling students usually show signs well before final exams. This project predicts final grades and pass or fail outcomes from study habits, attendance and earlier results, so help can arrive earlier.
 
-## Business Question
-Which students will struggle and how early can we identify them for intervention?
+**Live case study:** https://jayd409.github.io/projects/student-performance-predictor/
 
-## Key Findings
-- UCI student dataset structure: study time, absences, prior grades predict final GPA
-- Study hour correlation: <2 hrs/week → GPA 2.0, 5-10 hrs/week → GPA 3.0, 15+ hrs/week → GPA 3.5-4.0
-- Attendance impact: each absence reduces GPA 0.15 points; 10+ absences predict failure 3.8x
-- Model R²: 0.86; enables identification of at-risk students by week 4 (8+ weeks before final grades)
+## Business question
+Can a school predict final grades and pass or fail outcomes, and how early can it spot students at risk?
 
-## How to Run
+## Approach
+- Uses columns modelled on the UCI Student Performance dataset (study time, failures, absences, support, first- and second-period grades).
+- Linear regression predicts the final grade (0-20); logistic regression predicts pass or fail (pass is 10 or more).
+- An early-warning model repeats the pass/fail prediction without any period grades, using only start-of-year information.
+- All models are trained on 80% of students and evaluated on the held-out 20%.
+
+## Key results
+- Final-grade prediction: R² 0.8829 with an RMSE of 1.08 grade points.
+- Pass/fail with period grades: 94.9% accuracy (majority-class baseline 60.8%), AUC 0.988.
+- Early-warning pass/fail without any grades: 86.1% accuracy, AUC 0.940.
+
+## Data
+Simulated students whose columns mirror the UCI Student Performance dataset; the records are not the UCI data. Simulated with a fixed random seed, so every run produces identical results.
+
+## How to run
+Requires Python 3.9 or newer.
+
 ```bash
-pip install pandas numpy matplotlib seaborn scikit-learn
-python3 main.py
+git clone https://github.com/jayd409/student-performance-predictor.git
+cd student-performance-predictor
+pip install -r requirements.txt
+python main.py
 ```
-Open `outputs/dashboard.html` in your browser.
 
-## Project Structure
-- **src/data_loader.py** - Student performance dataset
-- **src/model.py** - Linear and logistic regression models
-- **src/visualizer.py** - Grade predictions and risk scores
-- **src/database.py** - Student records persistence
+Then open `outputs/dashboard.html` in a browser.
 
-## Tech Stack
-Python, Pandas, NumPy, Scikit-learn, Matplotlib, Seaborn
+## Outputs
+- `outputs/dashboard.html`
+- `outputs/student_predictions.csv`
+
+## Project structure
+```
+.gitignore
+main.py
+requirements.txt
+src/data_loader.py
+src/ml_utils.py
+src/model.py
+src/utils.py
+src/visualizer.py
+```
+
+## Tech stack
+Python, pandas, NumPy, Matplotlib, Seaborn
 
 ## Author
-Jay Desai · [jayd409@gmail.com](mailto:jayd409@gmail.com) · [Portfolio](https://jayd409.github.io)
+Jay Desai · [desai.p.jay@gmail.com](mailto:desai.p.jay@gmail.com) · [Portfolio](https://jayd409.github.io) · [GitHub](https://github.com/jayd409)

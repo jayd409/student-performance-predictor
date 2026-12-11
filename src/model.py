@@ -58,7 +58,16 @@ def train_student_models(df):
     coef_importance = np.abs(theta_pass[1:])
     coef_importance = coef_importance / coef_importance.sum()
 
+    # --- EARLY-WARNING MODEL: start-of-year information only (no G1/G2 grades) ---
+    early_cols = [c for c in feature_cols if c not in ('G1', 'G2')]
+    Xe, _, _ = normalize(df_encoded[early_cols].values)
+    th_e = logistic_regression(Xe[idx[:split]], y_pass_train, lr=0.1, epochs=1000)
+    proba_e, pred_e = logit_predict(Xe[idx[split:]], th_e)
+
     metrics = {
+        'early_auc': roc_auc_approx(y_pass_test, proba_e),
+        'early_accuracy': accuracy(y_pass_test, pred_e),
+        'baseline_accuracy': max(y_pass_test.mean(), 1 - y_pass_test.mean()),
         'grade_r2': grade_r2,
         'grade_rmse': grade_rmse,
         'pass_accuracy': pass_acc,

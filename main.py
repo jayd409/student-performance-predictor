@@ -21,9 +21,13 @@ def main():
     print(f"    R² Score       : {metrics['grade_r2']:.4f}")
     print(f"    RMSE           : {metrics['grade_rmse']:.2f}")
 
-    print(f"\n  Pass/Fail Prediction (Logistic Regression) :")
-    print(f"    Accuracy       : {metrics['pass_accuracy']:.1%}")
+    print(f"\n  Pass/Fail Prediction using period grades G1-G2 (Logistic Regression) :")
+    print(f"    Accuracy       : {metrics['pass_accuracy']:.1%}  (majority-class baseline {metrics['baseline_accuracy']:.1%})")
     print(f"    AUC Score      : {metrics['pass_auc']:.3f}")
+
+    print(f"\n  Early-warning Pass/Fail (start-of-year data only, no grades) :")
+    print(f"    Accuracy       : {metrics['early_accuracy']:.1%}")
+    print(f"    AUC Score      : {metrics['early_auc']:.3f}")
 
     print(f"\n  Cohort Analysis    :")
     print(f"    Total Students : {len(df)}")
